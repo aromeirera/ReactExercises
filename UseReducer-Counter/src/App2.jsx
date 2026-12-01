@@ -1,4 +1,12 @@
 import { useReducer } from "react";
+// 1.Typing in the input updates state.input through the reducer (SET_INPUT).
+// 2.Submitting the form (click Add or press Enter) adds a todo with a unique id, then clears the input (ADD_TODO).
+// 3.Empty or whitespace-only text should not be added.
+// 4.Clicking a todo's text toggles completed (TOGGLE_TODO).
+// 5.Clicking ✕ removes that todo (DELETE_TODO).
+// 6.The filter buttons change state.filter (SET_FILTER), and the list shows only the matching todos.
+// 7."Clear completed" removes all completed todos (CLEAR_COMPLETED) and only appears when at least one is completed.
+// 8.remainingCount is the number of not completed todos.
 
 const initialState = {
   todos: [], // { id: number, text: string, completed: boolean }
