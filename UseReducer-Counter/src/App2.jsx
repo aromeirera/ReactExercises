@@ -1,0 +1,126 @@
+import { useReducer } from "react";
+
+const initialState = {
+  todos: [], // { id: number, text: string, completed: boolean }
+  input: "",
+  filter: "all", // "all" | "active" | "completed"
+};
+
+function reducer(state, action) {
+  // TODO: handle the actions below
+  switch (action.type) {
+    default:
+      return state;
+  }
+}
+
+const TodoApp = () => {
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  // TODO: derive these from state (don't store them in state)
+  const visibleTodos = [];
+  const remainingCount = 0;
+  const hasCompleted = false;
+
+  const handleInputChange = () => {};
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // TODO
+  };
+
+  return (
+    <div className="max-w-md mx-auto p-8">
+      <h1 className="text-3xl font-bold text-center text-gray-800 mb-6">
+        Todo App
+      </h1>
+
+      {/* Input form */}
+      <form onSubmit={handleSubmit} className="flex gap-2 mb-4">
+        <input
+          type="text"
+          value={state.input}
+          onChange={handleInputChange}
+          placeholder="What needs to be done?"
+          className="flex-1 p-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"
+        />
+        <button
+          type="submit"
+          className="px-4 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+        >
+          Add
+        </button>
+      </form>
+
+      {/* Filter buttons */}
+      <div className="flex justify-center gap-2 mb-4">
+        {["all", "active", "completed"].map((f) => (
+          <button
+            key={f}
+            onClick={() => {
+              /* TODO */
+            }}
+            className={`px-3 py-1 rounded-lg capitalize ${
+              state.filter === f
+                ? "bg-blue-500 text-white"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+            }`}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
+
+      {/* Todo list */}
+      <ul className="mb-4">
+        {visibleTodos.map((todo) => (
+          <li
+            key={todo.id}
+            className="flex items-center justify-between p-3 mb-2 bg-gray-100 rounded-lg"
+          >
+            <span
+              onClick={() => {
+                /* TODO: toggle */
+              }}
+              className={`cursor-pointer ${
+                todo.completed ? "line-through text-gray-400" : "text-gray-800"
+              }`}
+            >
+              {todo.text}
+            </span>
+            <button
+              onClick={() => {
+                /* TODO: delete */
+              }}
+              className="text-red-500 hover:text-red-700"
+            >
+              ✕
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      {/* Empty state */}
+      {visibleTodos.length === 0 && (
+        <p className="text-center text-gray-500 mb-4">Nothing here yet.</p>
+      )}
+
+      {/* Footer */}
+      <div className="flex justify-between items-center text-sm text-gray-600">
+        <span>{remainingCount} items left</span>
+        {hasCompleted && (
+          <button
+            onClick={() => {
+              /* TODO: clear completed */
+            }}
+            className="text-gray-600 underline hover:text-gray-800"
+          >
+            Clear completed
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default TodoApp;
