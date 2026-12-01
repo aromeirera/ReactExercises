@@ -3,13 +3,17 @@ import { useReducer } from "react";
 // 2.Submitting the form (click Add or press Enter) adds a todo with a unique id, then clears the input (ADD_TODO).
 // 3.Empty or whitespace-only text should not be added.
 // 4.Clicking a todo's text toggles completed (TOGGLE_TODO).
-// 5.Clicking ✕ removes that todo (DELETE_TODO).
+// 5Clicking ✕ removes that todo (DELETE_TODO).
 // 6.The filter buttons change state.filter (SET_FILTER), and the list shows only the matching todos.
 // 7."Clear completed" removes all completed todos (CLEAR_COMPLETED) and only appears when at least one is completed.
 // 8.remainingCount is the number of not completed todos.
 
 const initialState = {
-  todos: [], // { id: number, text: string, completed: boolean }
+  todos: [
+    // id: 
+    // text:
+    // complete:
+  ], // { id: number, text: string, completed: boolean }
   input: "",
   filter: "all", // "all" | "active" | "completed"
 };
@@ -17,6 +21,20 @@ const initialState = {
 function reducer(state, action) {
   // TODO: handle the actions below
   switch (action.type) {
+    case "SET_INPUT":
+        return {...state, input:action.inputs}
+    case "ADD_TODO":{
+        const text = state.input.trim();
+        if (!text) return state;
+
+        const newTodo = { id: Date.now(), text, completed: false };
+
+        return {
+            ...state,
+            todos: [...state.todos, newTodo],
+             input: "",
+        }; 
+    }  
     default:
       return state;
   }
@@ -26,14 +44,17 @@ const TodoApp = () => {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   // TODO: derive these from state (don't store them in state)
-  const visibleTodos = [];
+  const visibleTodos = state.todos;
   const remainingCount = 0;
   const hasCompleted = false;
 
-  const handleInputChange = () => {};
+  const handleInputChange = (e) => {
+    dispatch({type:"SET_INPUT",inputs:e.target.value})
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    dispatch({type:"ADD_TODO"})
     // TODO
   };
 
@@ -59,6 +80,7 @@ const TodoApp = () => {
           Add
         </button>
       </form>
+      <p>You typed: {state.input}</p>
 
       {/* Filter buttons */}
       <div className="flex justify-center gap-2 mb-4">
