@@ -6,16 +6,28 @@
 import { useState } from "react";
 
 const NameTransferLists = () => {
-  const firstList = [
+  const [firstList, setFirstList]= useState([
     "Alice Johnson",
     "Bob Smith",
     "Charlie Brown",
     "Diana Prince",
     "Ethan Hunt",
-  ];
+  ]);
 
   const [secondList, setSecondList] = useState([]);
+    useEffect(() => {
+      const interval = setInterval(() => {
+        if (firstList.length > 0) {
+          const name = firstList[0];
 
+          setSecondList((prev) => [...prev, name]);
+
+          setFirstList((prev) => prev.slice(1));
+        }
+      }, 2000);
+
+      return () => clearInterval(interval);
+    }, [firstList]);
   return (
     <div className="max-w-4xl mx-auto p-8">
       <div className="grid grid-cols-2 gap-8">
