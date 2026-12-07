@@ -3,7 +3,7 @@
 //  list and every two seconds we want to send one name, 
 // what would you add or change in these codes to make that happen?
 
-`import { useState } from "react";
+import { useState } from "react";
 
 const NameTransferLists = () => {
   const firstList = [
@@ -47,4 +47,4 @@ const NameTransferLists = () => {
   );
 };
 
-export default NameTransferLists;`
+export default NameTransferLists;
